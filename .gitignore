@@ -1,0 +1,9 @@
+# Repository Solar_park_location_DSS = only the web app of the IHSI 2027 project.
+# Everything else in this project folder (scripts, GDB, data, outputs, docs) stays out.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/start_web.bat
+!/start_web.ps1
+!/web/

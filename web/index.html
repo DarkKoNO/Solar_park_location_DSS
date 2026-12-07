@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When correct maps are not enough – IHSI 2027</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
+  <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/3.3.3/calcite.css">
+  <script type="module" src="https://js.arcgis.com/calcite-components/3.3.3/calcite.esm.js"></script>
+  <script src="https://js.arcgis.com/4.34/"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <calcite-shell content-behind>
+    <header slot="header" id="header">
+      <div class="titles">
+        <h1 id="title"></h1>
+        <div id="subtitle"></div>
+      </div>
+      <calcite-segmented-control id="viewSwitch" scale="s"></calcite-segmented-control>
+      <div class="hdr-actions">
+        <calcite-button id="logBtn" appearance="outline" scale="s" icon-start="download" hidden></calcite-button>
+        <calcite-button id="langBtn" appearance="transparent" scale="s"></calcite-button>
+        <calcite-button id="setBtn" appearance="transparent" scale="s" icon-start="gear"></calcite-button>
+      </div>
+    </header>
+
+    <calcite-shell-panel slot="panel-start" width-scale="l" id="leftShell">
+      <calcite-panel id="left"></calcite-panel>
+      <div class="side-grip" data-pane="left" title=""></div>
+    </calcite-shell-panel>
+
+    <div id="viewDiv"></div>
+    <div id="abBar" hidden></div>
+    <div id="viewDiv2" hidden></div>
+    <div class="map-tag" id="mapTagA" hidden>A</div><div class="map-tag" id="mapTagB" hidden>B</div>
+    <div id="loading"><calcite-loader label="loading" text="Loading data…"></calcite-loader></div>
+
+    <calcite-shell-panel slot="panel-end" width-scale="l" id="rightShell">
+      <calcite-panel id="right"></calcite-panel>
+      <div class="side-grip" data-pane="right" title=""></div>
+    </calcite-shell-panel>
+
+    <footer slot="footer" id="bottomShell" hidden>
+      <div class="dock-grip" id="dockGrip" title="⇕"></div>
+      <div id="bottom"></div>
+    </footer>
+  </calcite-shell>
+  <div id="settingsPage" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

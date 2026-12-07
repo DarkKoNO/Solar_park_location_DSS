@@ -1,0 +1,1383 @@
+{
+ "zdroj": "scripts/00_config.py (vygenerovano 10_web_data.py)",
+ "studijniUzemi": "KU789593_S",
+ "presets": {
+  "BASE": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H1": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 50.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H2": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "centroid",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H3a": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H3b": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "SILNICE",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H3c": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H4": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "fuzzy",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H5": {
+   "soil": {
+    "mode": "penalty",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H6": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "group"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H8a": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "ZONY_I_II",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H8b": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "BEZ_CHKO",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H7": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "DEM",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "vector"
+  },
+  "H9": {
+   "soil": {
+    "mode": "exclude",
+    "classes": [
+     "1",
+     "2"
+    ],
+    "threshold": 0.5,
+    "scores": {
+     "1": 0.0,
+     "2": 0.25,
+     "3": 0.5,
+     "4": 0.75,
+     "5": 1.0
+    }
+   },
+   "protected": {
+    "variant": "VSE",
+    "thresholdPct": 1.0
+   },
+   "terrain": {
+    "source": "BPEJ",
+    "threshold": 0.5,
+    "excludedCodes": [
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "f3Scores": {
+     "0": 1.0,
+     "1": 0.9,
+     "2": 1.0,
+     "3": 0.7,
+     "4": 0.8,
+     "5": 0.3,
+     "6": 0.5,
+     "7": 0.1,
+     "8": 0.1,
+     "9": 0.0
+    }
+   },
+   "area": {
+    "minHa": 1.0,
+    "mode": "parcel"
+   },
+   "grid": "ZABAGED_OSM",
+   "measure": "edge",
+   "normalization": "minmax",
+   "fuzzy": {
+    "F1": [
+     0,
+     1500
+    ],
+    "F2": [
+     0,
+     1000
+    ],
+    "F5": [
+     500,
+     100
+    ]
+   },
+   "weights": {
+    "F1": 0.2,
+    "F2": 0.2,
+    "F3": 0.2,
+    "F4": 0.2,
+    "F5": 0.2
+   },
+   "topN": 10,
+   "method": "raster"
+  }
+ },
+ "popis": {
+  "BASE": {
+   "cs": "baseline",
+   "en": "baseline"
+  },
+  "H1": {
+   "cs": "práh překryvu s chráněným územím 50 %",
+   "en": "protected-area overlap threshold 50 %"
+  },
+  "H2": {
+   "cs": "vzdálenosti od centroidu parcely",
+   "en": "distances measured from parcel centroid"
+  },
+  "H3a": {
+   "cs": "F1 = všechna vedení ZABAGED bez ohledu na napětí",
+   "en": "F1 = all power lines regardless of voltage"
+  },
+  "H3b": {
+   "cs": "F1 nahrazeno vzdáleností k silnici",
+   "en": "F1 replaced by distance to road"
+  },
+  "H3c": {
+   "cs": "F1 = jen vedení VN z OSM",
+   "en": "F1 = MV lines from OSM only"
+  },
+  "H4": {
+   "cs": "normalizace s pevnými mezemi (fuzzy)",
+   "en": "fixed-threshold (fuzzy) normalisation"
+  },
+  "H5": {
+   "cs": "kvalitní půda jen penalizována (F4), ne vyloučena",
+   "en": "high-quality soil penalised (F4), not excluded"
+  },
+  "H6": {
+   "cs": "minimální plocha pro sloučené sousední parcely",
+   "en": "minimum area for merged adjacent parcels"
+  },
+  "H8a": {
+   "cs": "z CHKO vyloučit jen zóny I a II",
+   "en": "exclude only PLA zones I and II"
+  },
+  "H8b": {
+   "cs": "CHKO nevylučovat (jen Natura 2000 a MZCHÚ)",
+   "en": "do not exclude PLA (Natura 2000 and small PAs only)"
+  },
+  "H7": {
+   "cs": "terén (C4, F3) z DMR 5G místo BPEJ",
+   "en": "terrain (C4, F3) from DEM (DMR 5G) instead of BPEJ"
+  },
+  "H9": {
+   "cs": "stejný záměr ve standardním nástroji: rastrový postup Suitability Modeleru",
+   "en": "same intent in the standard tool: raster Suitability Modeler workflow"
+  }
+ },
+ "c3Varianty": {
+  "VSE": [
+   "EVL",
+   "PO",
+   "MZCHU",
+   "VZCHU"
+  ],
+  "ZONY_I_II": [
+   "EVL",
+   "PO",
+   "MZCHU",
+   "VZCHU_ZONY"
+  ],
+  "BEZ_CHKO": [
+   "EVL",
+   "PO",
+   "MZCHU"
+  ]
+ },
+ "c3ZonyAlt": [
+  "I",
+  "II"
+ ],
+ "bpejCtvrtaCislice": [
+  {
+   "kod": "0",
+   "sklon_kategorie": "0-1",
+   "sklon_od_st": "0",
+   "sklon_do_st": "3",
+   "expozice_region_0_5": "0-3",
+   "expozice_region_6_9": "0-3",
+   "popis_region_0_5": "úplná rovina až rovina, všesměrná expozice",
+   "c4_vyloucit": "0",
+   "f3_skore": "1.0",
+   "poznamka": ""
+  },
+  {
+   "kod": "1",
+   "sklon_kategorie": "2",
+   "sklon_od_st": "3",
+   "sklon_do_st": "7",
+   "expozice_region_0_5": "0-3",
+   "expozice_region_6_9": "0-3",
+   "popis_region_0_5": "mírný sklon, všesměrná expozice",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.9",
+   "poznamka": ""
+  },
+  {
+   "kod": "2",
+   "sklon_kategorie": "2",
+   "sklon_od_st": "3",
+   "sklon_do_st": "7",
+   "expozice_region_0_5": "1",
+   "expozice_region_6_9": "1-2",
+   "popis_region_0_5": "mírný sklon, jih",
+   "c4_vyloucit": "0",
+   "f3_skore": "1.0",
+   "poznamka": ""
+  },
+  {
+   "kod": "3",
+   "sklon_kategorie": "2",
+   "sklon_od_st": "3",
+   "sklon_do_st": "7",
+   "expozice_region_0_5": "2-3",
+   "expozice_region_6_9": "3",
+   "popis_region_0_5": "mírný sklon, východ/západ nebo sever",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.7",
+   "poznamka": "v regionu 0-5 nelze odlišit sever od východu/západu"
+  },
+  {
+   "kod": "4",
+   "sklon_kategorie": "3",
+   "sklon_od_st": "7",
+   "sklon_do_st": "12",
+   "expozice_region_0_5": "1",
+   "expozice_region_6_9": "1-2",
+   "popis_region_0_5": "střední sklon, jih",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.8",
+   "poznamka": ""
+  },
+  {
+   "kod": "5",
+   "sklon_kategorie": "3",
+   "sklon_od_st": "7",
+   "sklon_do_st": "12",
+   "expozice_region_0_5": "2-3",
+   "expozice_region_6_9": "3",
+   "popis_region_0_5": "střední sklon, východ/západ nebo sever",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.3",
+   "poznamka": "severní expozice nad mírný sklon (v regionu 0-5 včetně V/Z)"
+  },
+  {
+   "kod": "6",
+   "sklon_kategorie": "4",
+   "sklon_od_st": "12",
+   "sklon_do_st": "17",
+   "expozice_region_0_5": "1",
+   "expozice_region_6_9": "1-2",
+   "popis_region_0_5": "výrazný sklon, jih",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.5",
+   "poznamka": ""
+  },
+  {
+   "kod": "7",
+   "sklon_kategorie": "4",
+   "sklon_od_st": "12",
+   "sklon_do_st": "17",
+   "expozice_region_0_5": "2-3",
+   "expozice_region_6_9": "3",
+   "popis_region_0_5": "výrazný sklon, východ/západ nebo sever",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.1",
+   "poznamka": ""
+  },
+  {
+   "kod": "8",
+   "sklon_kategorie": "5-6",
+   "sklon_od_st": "17",
+   "sklon_do_st": "90",
+   "expozice_region_0_5": "1",
+   "expozice_region_6_9": "1-2",
+   "popis_region_0_5": "příkrý sklon až sráz, jih",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.1",
+   "poznamka": "příkrý svah"
+  },
+  {
+   "kod": "9",
+   "sklon_kategorie": "5-6",
+   "sklon_od_st": "17",
+   "sklon_do_st": "90",
+   "expozice_region_0_5": "2-3",
+   "expozice_region_6_9": "3",
+   "popis_region_0_5": "příkrý sklon až sráz, východ/západ nebo sever",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.0",
+   "poznamka": ""
+  }
+ ],
+ "demTridy": [
+  {
+   "trida": "0",
+   "sklon_trida": "0",
+   "sklon_od_st": "0",
+   "sklon_do_st": "3",
+   "expozice": "rovina",
+   "popis": "rovina (0–3°), bez expozice",
+   "c4_vyloucit": "0",
+   "f3_skore": "1.0",
+   "obdoba_bpej": "0"
+  },
+  {
+   "trida": "11",
+   "sklon_trida": "1",
+   "sklon_od_st": "3",
+   "sklon_do_st": "7",
+   "expozice": "jih",
+   "popis": "mírný sklon, jih",
+   "c4_vyloucit": "0",
+   "f3_skore": "1.0",
+   "obdoba_bpej": "2"
+  },
+  {
+   "trida": "12",
+   "sklon_trida": "1",
+   "sklon_od_st": "3",
+   "sklon_do_st": "7",
+   "expozice": "východ/západ",
+   "popis": "mírný sklon, východ/západ",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.85",
+   "obdoba_bpej": "3"
+  },
+  {
+   "trida": "13",
+   "sklon_trida": "1",
+   "sklon_od_st": "3",
+   "sklon_do_st": "7",
+   "expozice": "sever",
+   "popis": "mírný sklon, sever",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.7",
+   "obdoba_bpej": "3"
+  },
+  {
+   "trida": "21",
+   "sklon_trida": "2",
+   "sklon_od_st": "7",
+   "sklon_do_st": "12",
+   "expozice": "jih",
+   "popis": "střední sklon, jih",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.8",
+   "obdoba_bpej": "4"
+  },
+  {
+   "trida": "22",
+   "sklon_trida": "2",
+   "sklon_od_st": "7",
+   "sklon_do_st": "12",
+   "expozice": "východ/západ",
+   "popis": "střední sklon, východ/západ",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.5",
+   "obdoba_bpej": "5"
+  },
+  {
+   "trida": "23",
+   "sklon_trida": "2",
+   "sklon_od_st": "7",
+   "sklon_do_st": "12",
+   "expozice": "sever",
+   "popis": "střední sklon, sever",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.3",
+   "obdoba_bpej": "5"
+  },
+  {
+   "trida": "31",
+   "sklon_trida": "3",
+   "sklon_od_st": "12",
+   "sklon_do_st": "17",
+   "expozice": "jih",
+   "popis": "výrazný sklon, jih",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.5",
+   "obdoba_bpej": "6"
+  },
+  {
+   "trida": "32",
+   "sklon_trida": "3",
+   "sklon_od_st": "12",
+   "sklon_do_st": "17",
+   "expozice": "východ/západ",
+   "popis": "výrazný sklon, východ/západ",
+   "c4_vyloucit": "0",
+   "f3_skore": "0.3",
+   "obdoba_bpej": "7"
+  },
+  {
+   "trida": "33",
+   "sklon_trida": "3",
+   "sklon_od_st": "12",
+   "sklon_do_st": "17",
+   "expozice": "sever",
+   "popis": "výrazný sklon, sever",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.1",
+   "obdoba_bpej": "7"
+  },
+  {
+   "trida": "41",
+   "sklon_trida": "4",
+   "sklon_od_st": "17",
+   "sklon_do_st": "90",
+   "expozice": "jih",
+   "popis": "příkrý sklon až sráz, jih",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.1",
+   "obdoba_bpej": "8"
+  },
+  {
+   "trida": "42",
+   "sklon_trida": "4",
+   "sklon_od_st": "17",
+   "sklon_do_st": "90",
+   "expozice": "východ/západ",
+   "popis": "příkrý sklon až sráz, východ/západ",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.05",
+   "obdoba_bpej": "9"
+  },
+  {
+   "trida": "43",
+   "sklon_trida": "4",
+   "sklon_od_st": "17",
+   "sklon_do_st": "90",
+   "expozice": "sever",
+   "popis": "příkrý sklon až sráz, sever",
+   "c4_vyloucit": "1",
+   "f3_skore": "0.0",
+   "obdoba_bpej": "9"
+  }
+ ],
+ "c2MinPokryti": 0.5,
+ "f1VnZdroje": [
+  "ZABAGED",
+  "OSM_SHODA"
+ ],
+ "atribuce": "Data: ČÚZK (cadastre, ZABAGED®, DMR 5G), SPÚ (BPEJ), AOPK ČR, 2026; © OpenStreetMap contributors",
+ "h9Rastr": {
+  "cellM": 10,
+  "scale": [
+   1,
+   10
+  ],
+  "locate": {
+   "pocet": 10,
+   "celkova_ha": 20.0,
+   "min_ha": 1.0,
+   "max_ha": 5.0,
+   "tvar": "CIRCLE",
+   "hodnoceni": "HIGHEST_AVERAGE_VALUE",
+   "min_vzdalenost_m": 0
+  },
+  "minHa": 1.0
+ },
+ "fields_inputs": [
+  "PARCELA_ID",
+  "KU_NAZEV",
+  "PARCELA",
+  "DRUPOZ_KOD",
+  "VYMERA_HA",
+  "VYMERA_M2",
+  "BPEJ_POKRYTI",
+  "BPEJ_KODY",
+  "PODIL_TR_I_II",
+  "PODIL_TR1",
+  "PODIL_TR2",
+  "PODIL_TR3",
+  "PODIL_TR4",
+  "PODIL_TR5",
+  "PODIL_C4_VYL",
+  "PODIL_K4_0",
+  "PODIL_K4_1",
+  "PODIL_K4_2",
+  "PODIL_K4_3",
+  "PODIL_K4_4",
+  "PODIL_K4_5",
+  "PODIL_K4_6",
+  "PODIL_K4_7",
+  "PODIL_K4_8",
+  "PODIL_K4_9",
+  "POKRYTI_DEM",
+  "PODIL_C4_VYL_DEM",
+  "SKLON_PRUMER",
+  "C3_PCT_VSE",
+  "C3_PCT_ZONY_I_II",
+  "C3_PCT_BEZ_CHKO",
+  "C3_DETAIL",
+  "F1_VN_HRANA",
+  "F1_VN_CENTR",
+  "F1_ZAB_HRANA",
+  "F1_ZAB_CENTR",
+  "F1_OSM_HRANA",
+  "F1_OSM_CENTR",
+  "F2_HRANA",
+  "F2_CENTR",
+  "F5_HRANA",
+  "F5_CENTR",
+  "F3_RAW",
+  "F3_DEM",
+  "F4_RAW",
+  "H9_PLOCHA_OK_M2",
+  "H9_MASKA_C2",
+  "H9_MASKA_C3",
+  "H9_MASKA_C4",
+  "H9_F1_R",
+  "H9_F2_R",
+  "H9_F3_R",
+  "H9_F4_R",
+  "H9_F5_R",
+  "H9_F1_N",
+  "H9_F2_N",
+  "H9_F3_N",
+  "H9_F4_N",
+  "H9_F5_N"
+ ]
+}
