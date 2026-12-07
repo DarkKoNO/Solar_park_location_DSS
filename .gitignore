@@ -6,4 +6,6 @@
 !/.github/
 !/start_web.bat
 !/start_web.ps1
+!/start_web.py
+!/.devcontainer/
 !/web/

@@ -1,0 +1,16 @@
+// GitHub Codespaces: opening a codespace starts the web app (start_web.py) and opens it in a browser tab.
+// Nothing to install: the default image already has Python 3 (and Node for web/test/).
+{
+  "name": "Solar park location DSS (IHSI 2027)",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": { "label": "Solar park DSS web app", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": {
+    "web app": "python3 start_web.py"
+  },
+  "customizations": {
+    "codespaces": { "openFiles": [".github/README.md"] }
+  }
+}

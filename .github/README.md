@@ -5,6 +5,24 @@ Geospatial Decision Support”** (IHSI 2027). It sites a small ground-mounted PV
 (Zadní Třebaň and neighbouring cadastral areas, Czechia) and shows how several *correct* configurations of the same
 multi-criteria model give different results. The whole model runs live in the browser.
 
+## Run it in the browser (GitHub Codespaces, nothing to install)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/DarkKoNO/Solar_park_location_DSS?quickstart=1)
+
+1. Click the button above (or **Code → Codespaces → Create codespace on main**).
+2. Wait about a minute. The web app starts by itself and opens in a new browser tab.
+   If the tab does not open (pop-up blocked), open the **PORTS** tab at the bottom, port **8765**,
+   and click the globe icon *Open in Browser*; or click the `https://…app.github.dev` link printed in the terminal.
+3. If the server is not running (e.g. after you stopped it), type in the terminal:
+
+   ```
+   python start_web.py
+   ```
+
+   With options: `python start_web.py "?view=3&lang=cs"`.
+
+The codespace stops by itself after a period of inactivity; reopening it starts the app again.
+
 ## Run it (Windows)
 
 1. **Code → Download ZIP**, extract it (or `git clone`).
@@ -16,7 +34,14 @@ listening on 127.0.0.1 only). Opening `web/index.html` directly does not work (b
 `file://`). An internet connection is needed: the map library comes from `js.arcgis.com`, basemaps from ČÚZK and
 the data from the hosted feature service below.
 
-Other systems: serve the `web/` folder with any static server, e.g. `python -m http.server 8765 --directory web`.
+## Run it (Linux, macOS, or Windows with Python)
+
+```
+python3 start_web.py
+```
+
+Python 3.8+ only, standard library, nothing to install. It serves the `web/` folder at `http://localhost:8765/`
+and opens the browser; `Ctrl+C` stops it. Any other static server over `web/` works too.
 
 ## URL options
 
