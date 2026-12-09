@@ -1,0 +1,141 @@
+{
+ "created": "2026-12-10T00:29:23",
+ "tables": {
+  "05_porovnani.csv": {
+   "rows": 13,
+   "cols": 12,
+   "bytes": 1721
+  },
+  "05_top10_zmeny.csv": {
+   "rows": 48,
+   "cols": 7,
+   "bytes": 3621
+  },
+  "05_posun_poradi.csv": {
+   "rows": 27,
+   "cols": 15,
+   "bytes": 2060
+  },
+  "04_vylouceni_podle_duvodu.csv": {
+   "rows": 26,
+   "cols": 14,
+   "bytes": 1938
+  },
+  "tab2_karta_duvodu.csv": {
+   "rows": 27,
+   "cols": 4,
+   "bytes": 1412
+  },
+  "03b_h9_regiony.csv": {
+   "rows": 10,
+   "cols": 4,
+   "bytes": 1149
+  },
+  "04b_kontrola_rucni.csv": {
+   "rows": 72,
+   "cols": 8,
+   "bytes": 4843
+  },
+  "00_ku_kandidati.csv": {
+   "rows": 12,
+   "cols": 27,
+   "bytes": 2658
+  },
+  "01b_KU789593_S_vrstvy.csv": {
+   "rows": 20,
+   "cols": 6,
+   "bytes": 1503
+  },
+  "00_porovnani_vedeni_KU789593_S.csv": {
+   "rows": 10,
+   "cols": 4,
+   "bytes": 408
+  },
+  "00_porovnani_vedeni_cr.csv": {
+   "rows": 21,
+   "cols": 4,
+   "bytes": 792
+  },
+  "01c_vedeni_napeti_KU789593_S.csv": {
+   "rows": 5,
+   "cols": 4,
+   "bytes": 176
+  },
+  "04_vysledky_BASE.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 419687
+  },
+  "04_vysledky_H1.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 414047
+  },
+  "04_vysledky_H2.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 416210
+  },
+  "04_vysledky_H3a.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 416424
+  },
+  "04_vysledky_H3b.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 416562
+  },
+  "04_vysledky_H3c.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 416871
+  },
+  "04_vysledky_H4.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 413821
+  },
+  "04_vysledky_H5.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 400859
+  },
+  "04_vysledky_H6.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 459780
+  },
+  "04_vysledky_H7.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 418697
+  },
+  "04_vysledky_H8a.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 376018
+  },
+  "04_vysledky_H8b.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 356086
+  },
+  "04_vysledky_H9.csv": {
+   "rows": 2820,
+   "cols": 29,
+   "bytes": 407257
+  }
+ },
+ "figures": [
+  "bpmn_D1_prehled.svg",
+  "bpmn_D1_prehled.png",
+  "bpmn_D1_prehled.bpmn",
+  "bpmn_D2_omezeni.svg",
+  "bpmn_D2_omezeni.png",
+  "bpmn_D2_omezeni.bpmn",
+  "bpmn_D3_faktory.svg",
+  "bpmn_D3_faktory.png",
+  "bpmn_D3_faktory.bpmn"
+ ]
+}

@@ -1,0 +1,14 @@
+KONFIG;co_se_meni;change_en;vhodnych_parcel;rozdil_vs_BASE;spolecnych_vhodnych;jaccard_top10;kendall_tau_b;spearman_rho;top10_vypadlo;top10_BASE_vylouceno;max_posun_top10_BASE
+BASE;baseline;baseline;195;0;195;1.0;1.0;1.0;0;0;0
+H1;práh překryvu s chráněným územím 50 %;protected-area overlap threshold 50 %;195;0;195;1.0;1.0;1.0;0;0;0
+H2;vzdálenosti od centroidu parcely;distances measured from parcel centroid;195;0;195;0.818;0.848;0.957;1;0;5
+H3a;F1 = všechna vedení ZABAGED bez ohledu na napětí;F1 = all power lines regardless of voltage;195;0;195;0.818;0.639;0.787;1;0;2
+H3b;F1 nahrazeno vzdáleností k silnici;F1 replaced by distance to road;195;0;195;0.667;0.734;0.896;2;0;7
+H3c;F1 = jen vedení VN z OSM;F1 = MV lines from OSM only;195;0;195;1.0;0.996;1.0;0;0;0
+H4;normalizace s pevnými mezemi (fuzzy);fixed-threshold (fuzzy) normalisation;195;0;195;0.818;0.852;0.964;1;0;8
+H5;kvalitní půda jen penalizována (F4), ne vyloučena;high-quality soil penalised (F4), not excluded;224;29;195;0.818;0.88;0.976;1;0;9
+H6;minimální plocha pro sloučené sousední parcely;minimum area for merged adjacent parcels;1180;985;195;0.25;0.958;0.997;6;0;10
+H8a;z CHKO vyloučit jen zóny I a II;exclude only PLA zones I and II;245;50;195;0.429;0.926;0.99;4;0;6
+H8b;CHKO nevylučovat (jen Natura 2000 a MZCHÚ);do not exclude PLA (Natura 2000 and small PAs only);262;67;195;0.429;0.914;0.987;4;0;6
+H7;terén (C4, F3) z DMR 5G místo BPEJ;terrain (C4, F3) from DEM (DMR 5G) instead of BPEJ;221;26;193;0.818;0.757;0.912;1;0;4
+H9;stejný záměr ve standardním nástroji: rastrový postup Suitability Modeleru;same intent in the standard tool: raster Suitability Modeler workflow;190;-5;186;0.538;0.781;0.923;3;0;10

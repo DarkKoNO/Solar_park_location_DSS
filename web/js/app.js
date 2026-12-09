@@ -1431,6 +1431,9 @@ function renderHeader() {
     it.value = k; it.textContent = T(`view${k}`); it.checked = k === S.view; it.title = T(`viewName.${k}`);
     return it;
   }));
+  const tb = document.createElement("calcite-segmented-control-item");   // stránka Tabulky (tables.html)
+  tb.value = "tables"; tb.textContent = T("tablesNav"); tb.title = T("ds.tablesLink");
+  vs.append(tb);
   vs.hidden = S.lock;
   $("#setBtn").hidden = S.exp;
   $("#setBtn").label = T("set.title"); $("#setBtn").title = T("set.title");
@@ -1494,11 +1497,30 @@ function exportState() {
 }
 function dataVersion() { return { source: model.zdroj, area: model.studijniUzemi, parcels: ctx.parcels.length }; }
 
+// ------------------------------------------------------------------ zdroj dat (lokální web/data/ nebo služba)
+const DS_KEY = "ihsi2027.dataSource";
+function dataSourcePref() {
+  const q = url.get("data");
+  if (q === "local" || q === "service") return q;
+  const v = store?.getItem(DS_KEY);
+  if (v === "local" || v === "service") return v;
+  return CONFIG.defaultData || "local";
+}
+
 /** Stránka nastavení (ozubené kolo). */
 function showSettings() {
   logEv("settings", { open: true });
   openSettings({
     view: S.view,
+    data: {
+      current: S.dataSource, hasService: !!CONFIG.serviceUrl, serviceUrl: CONFIG.serviceUrl, lang,
+      set(v) {
+        store?.setItem(DS_KEY, v);
+        logEv("dataSource", { value: v });
+        const u = new URL(location.href); u.searchParams.delete("data");
+        location.href = u.toString();
+      },
+    },
     cfgOf, overridesOf,
     set(v, k, val) {
       const ov = { ...overridesOf(v), [k]: val };
@@ -1545,8 +1567,8 @@ async function main() {
   }
   await CT.loadContent(lang);
   configureDetails();
-  // ?data=local = lokální kopie web/data/ (offline, testy); jinak služba, je-li v config.js
-  S.dataSource = CONFIG.serviceUrl && url.get("data") !== "local" ? "service" : "local";
+  // zdroj dat: ?data=local|service (jednorázově) > volba v nastavení (localStorage) > CONFIG.defaultData (lokální)
+  S.dataSource = CONFIG.serviceUrl && dataSourcePref() === "service" ? "service" : "local";
   const data = S.dataSource === "service" ? await loadService(CONFIG.serviceUrl, CONFIG) : await loadLocal(CONFIG);
   model = data.model;
   attrsById = new Map(data.features.map((f) => [f.attributes.PARCELA_ID, f.attributes]));
@@ -1576,7 +1598,10 @@ async function main() {
   await applyLayoutAB();
   $("#loading").classList.add("done");
 
-  $("#viewSwitch").addEventListener("calciteSegmentedControlChange", (e) => { if (e.target.value !== S.view) setView(e.target.value); });
+  $("#viewSwitch").addEventListener("calciteSegmentedControlChange", (e) => {
+    if (e.target.value === "tables") { location.href = `tables.html?lang=${lang}&from=${S.view}`; return; }
+    if (e.target.value !== S.view) setView(e.target.value);
+  });
   $("#setBtn").addEventListener("click", showSettings);
   // pohled 7: podržením klávesy A / B chvilkově jen jedno nastavení
   let peek = null;
@@ -1651,5 +1676,7 @@ async function main() {
 
 main().catch((e) => {
   console.error(e);
-  $("#loading").innerHTML = `<div style="color:#b42318;padding:2rem">${esc(e.message)}</div>`;
+  // selhání služby se nenahrazuje potichu lokálními daty – uživatel zvolí sám (odkaz)
+  const alt = S.dataSource === "service" ? (() => { const u = new URL(location.href); u.searchParams.set("data", "local"); return u.toString(); })() : null;
+  $("#loading").innerHTML = `<div style="color:#b42318;padding:2rem">${esc(e.message)}${alt ? `<p><a href="${esc(alt)}">${esc(T("ds.failService"))}</a></p>` : ""}</div>`;
 });

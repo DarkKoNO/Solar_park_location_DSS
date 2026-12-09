@@ -1,0 +1,71 @@
+/* Stránka „Tabulky“ (tables.html) – bez ArcGIS SDK, jen statické tabulky a diagramy. */
+:root { --bg: #f6f7f8; --card: #fff; --ink: #1f2a33; --muted: #667; --line: #e2e5e8; --head: #1f2a33; --acc: #1b6ca8; --hl: #e3eef4; --top: #d8efe0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 15px; }
+
+#hdr { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.2rem; padding: .5rem 1rem; background: var(--head); color: #fff; flex-wrap: wrap; }
+#hdr h1 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+#hdr #subtitle { font-size: .8rem; opacity: .8; }
+#hdr .titles { flex: 1; min-width: 14rem; }
+#views { display: flex; flex-wrap: wrap; gap: 2px; background: #fff; border-radius: 3px; padding: 2px; }
+#views a { color: var(--ink); text-decoration: none; font-size: .78rem; padding: .3rem .55rem; border-radius: 2px; }
+#views a:hover { background: #eef1f3; }
+#views a.on { background: var(--acc); color: #fff; }
+#langBtn { background: none; border: 0; color: #fff; font: inherit; font-size: .85rem; cursor: pointer; }
+
+#wrap { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; max-width: 1500px; margin: 0 auto; padding: 1rem; }
+#toc { position: sticky; top: 4.2rem; align-self: start; max-height: calc(100vh - 5rem); overflow: auto; font-size: .82rem; }
+#toc .grp { margin: .8rem 0 .2rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--muted); }
+#toc a { display: block; color: var(--ink); text-decoration: none; padding: .18rem .4rem; border-left: 2px solid transparent; }
+#toc a:hover { border-left-color: var(--acc); background: #eef1f3; }
+@media (max-width: 900px) { #wrap { grid-template-columns: 1fr; } #toc { position: static; max-height: none; } }
+
+.lead { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1.1rem; line-height: 1.5; }
+.lead .intent { font-style: italic; }
+section.grp > h2 { margin: 2rem 0 .3rem; font-size: 1.25rem; }
+section.grp > p.intro { margin: 0 0 .8rem; color: #333; line-height: 1.5; max-width: 75rem; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; margin: .8rem 0 1.2rem; scroll-margin-top: 7rem; }
+.item h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.desc { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.5rem; line-height: 1.5; font-size: .9rem; }
+@media (max-width: 1100px) { .desc { grid-template-columns: 1fr; } }
+.desc h4 { margin: 0 0 .15rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.desc .meaning { background: #f3f7fa; border-left: 3px solid var(--acc); padding: .4rem .7rem; }
+details.cols { margin: .6rem 0; font-size: .85rem; }
+details.cols summary { cursor: pointer; color: var(--acc); }
+details.cols dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: .5rem 0 0; }
+details.cols dt { font-family: Consolas, monospace; font-size: .8rem; }
+details.cols dd { margin: 0; color: #333; }
+
+.tools { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .6rem 0 .4rem; font-size: .85rem; }
+.tools input[type=search] { padding: .3rem .5rem; border: 1px solid #c8cdd2; border-radius: 3px; min-width: 16rem; font: inherit; }
+.tools select { padding: .25rem; font: inherit; }
+.tools .count { color: var(--muted); }
+.tools a, .tools button.lnk { color: var(--acc); background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+.tools .sp { flex: 1; }
+.cfgname { color: var(--muted); font-size: .85rem; }
+
+.tbl { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 4px; }
+table.data { border-collapse: collapse; font-size: .8rem; width: max-content; min-width: 100%; }
+table.data th, table.data td { padding: .25rem .5rem; border-bottom: 1px solid #eef0f2; text-align: left; vertical-align: top; }
+table.data thead th { position: sticky; top: 0; background: #f0f2f4; z-index: 2; font-weight: 600; cursor: pointer; white-space: nowrap; user-select: none; }
+table.data thead tr.flt th { top: 1.75rem; background: #f7f8f9; cursor: default; padding: .15rem .3rem; }
+table.data thead tr.flt input { width: 100%; min-width: 3.5rem; font: inherit; font-size: .75rem; padding: .1rem .25rem; border: 1px solid #d4d8dc; border-radius: 2px; }
+table.data th .ar { color: var(--acc); font-size: .7rem; margin-left: .2rem; }
+table.data td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data td.wrap { max-width: 30rem; }
+table.data tbody tr:hover { background: var(--hl); }
+table.data td.top { background: var(--top); font-weight: 600; }
+table.data td.nil { color: #aaa; }
+table.data td.bad { color: #b42318; font-weight: 600; }
+.more { margin-top: .4rem; }
+.more button { font: inherit; font-size: .85rem; padding: .3rem .8rem; cursor: pointer; }
+
+figure.fig { margin: .6rem 0 0; }
+figure.fig img { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+figure.fig figcaption { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
+#lightbox { position: fixed; inset: 0; background: rgba(15, 20, 25, .85); z-index: 20; display: flex; align-items: center; justify-content: center; overflow: auto; }
+#lightbox[hidden] { display: none; }
+#lightbox img { max-width: 96vw; max-height: 94vh; background: #fff; }
+#lightbox button { position: fixed; top: .6rem; right: 1rem; font-size: 2rem; background: none; border: 0; color: #fff; cursor: pointer; }
+.hint { color: var(--muted); }
+.err { color: #b42318; }

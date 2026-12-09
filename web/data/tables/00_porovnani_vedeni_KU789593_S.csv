@@ -1,0 +1,11 @@
+zdroj;typ (OSM power);napeti;delka_km
+ZABAGED;nadzemni vedeni;VVN (110+ kV);36.9
+ZABAGED;nadzemni vedeni;napeti neuvedeno;93.4
+OSM;cable;VN (1-52 kV);0.0
+OSM;cable (podzemni);VN (1-52 kV);0.3
+OSM;line;VN (1-52 kV);19.2
+OSM;line;VVN (110+ kV);36.9
+OSM;minor_line;VN (1-52 kV);71.0
+OSM;minor_line;napeti neuvedeno;0.8
+shoda;ZABAGED do 30 m od nadzemniho OSM;;96.9%
+shoda;nadzemni OSM do 30 m od ZABAGED;;99.2%

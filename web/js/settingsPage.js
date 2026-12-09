@@ -35,8 +35,9 @@ export function openSettings(host) {
         <span class="muted">${Object.keys(ov).length ? esc(T("set.nChanged", Object.keys(ov).length)) : esc(T("set.isDefault"))}</span>
         <calcite-button id="setClose" scale="s" icon-start="x" appearance="transparent">${esc(T("set.close"))}</calcite-button></div>
       <div class="set-tabs">${Object.entries(GROUPS).map(([g, l]) => `<button data-g="${g}" class="${g === group ? "on" : ""}">${esc(tr(l))}</button>`).join("")}
-        <button data-g="profiles" class="${group === "profiles" ? "on" : ""}">${esc(T("set.profiles"))}</button></div>
-      <div class="set-body">${group === "profiles" ? profilesTab() : items.length ? items.map(ctl).join("") : `<div class="muted">${esc(T("set.later"))}</div>`}</div>
+        <button data-g="profiles" class="${group === "profiles" ? "on" : ""}">${esc(T("set.profiles"))}</button>
+        ${host.data ? `<button data-g="data" class="${group === "data" ? "on" : ""}">${esc(T("ds.tab"))}</button>` : ""}</div>
+      <div class="set-body">${group === "profiles" ? profilesTab() : group === "data" ? dataTab() : items.length ? items.map(ctl).join("") : `<div class="muted">${esc(T("set.later"))}</div>`}</div>
     </div>`;
     el.querySelector("#setClose").addEventListener("click", close);
     el.querySelector("#setView").addEventListener("change", (e) => { editing = e.target.value; render(); });
@@ -46,6 +47,19 @@ export function openSettings(host) {
       render();
     }));
     if (group === "profiles") wireProfiles();
+    if (group === "data") el.querySelectorAll("input[name=ds]").forEach((r) => r.addEventListener("change", () => host.data.set(r.value)));
+  }
+
+  /** Záložka Data: zdroj dat aplikace (globální, ne profil pohledu) + odkaz na stránku Tabulky. */
+  function dataTab() {
+    const d = host.data;
+    const opt = (v, note, dis) => `<label class="set-row" style="align-items:flex-start"><input type="radio" name="ds" value="${v}" ${d.current === v ? "checked" : ""} ${dis ? "disabled" : ""}>
+      <span><b>${esc(T(`ds.${v}`))}</b><br><span class="muted">${esc(note)}</span></span></label>`;
+    return `<h3 style="margin:.2rem 0 .5rem;font-size:.95rem">${esc(T("ds.head"))}</h3>
+      ${opt("local", T("ds.localNote"))}
+      ${opt("service", T("ds.serviceNote") + (d.serviceUrl ? ` ${d.serviceUrl}` : ""), !d.hasService)}
+      <p class="muted">${esc(T("ds.current", T(`ds.${d.current}`)))} ${esc(T("ds.reload"))} ${esc(T("ds.urlNote"))}</p>
+      <p><a href="tables.html?lang=${d.lang}&from=${host.view}">${esc(T("ds.tablesLink"))} →</a></p>`;
   }
 
   function profilesTab() {

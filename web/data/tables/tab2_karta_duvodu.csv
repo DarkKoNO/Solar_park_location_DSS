@@ -1,0 +1,28 @@
+item;Svinaře 1154;Běleč u Litně 670;Hlásná Třebaň 2379/6
+Role in the illustration;stable in top-10;drops out in H8b;excluded only in BASE
+Parcel;Svinaře 1154;Běleč u Litně 670;Hlásná Třebaň 2379/6
+Area [ha];1.50;1.17;1.61
+C1 land use (arable / grassland);passes;passes;passes
+C2 soil class I–II ≥ 50 %;6 % → passes;0 % → passes;0 % → passes
+C3 protected area ≥ 1 %;0 % → passes;0 % → passes;"100 % → excludes (PLA Bohemian Karst 100 %; PLA zone III 100 %)"
+C4 unsuitable terrain (BPEJ) ≥ 50 %;0 % → passes;0 % → passes;0 % → passes
+C5 area ≥ 1 ha;passes;passes;passes
+F1 distance to MV line;"0 m; n = 1.00; contribution 0.200";"0 m; n = 1.00; contribution 0.200";0 m
+F2 distance to road;"9 m; n = 0.99; contribution 0.199";"6 m; n = 1.00; contribution 0.200";4 m
+F3 terrain (BPEJ);"0.85; n = 0.69; contribution 0.138";"0.94; n = 0.88; contribution 0.176";0.87
+F4 soil quality;"0.86; n = 0.75; contribution 0.151";"0.75; n = 0.56; contribution 0.112";1.00
+F5 distance from buildings;"626 m; n = 0.98; contribution 0.196";"340 m; n = 0.53; contribution 0.106";810 m
+Score BASE (WLC);0.883;0.795;–
+Rank BASE;1;8;excluded
+Rank H1;1;8;excluded
+Rank H2;1;6;excluded
+Rank H3a;1;8;excluded
+Rank H3b;1;13;excluded
+Rank H3c;1;8;excluded
+Rank H4;1;8;excluded
+Rank H5;1;8;excluded
+Rank H6;2;14;excluded
+Rank H8a;5;13;1
+Rank H8b;5;14;1
+Rank H7;1;9;excluded
+Rank H9;1;12;excluded

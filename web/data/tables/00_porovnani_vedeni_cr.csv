@@ -1,0 +1,22 @@
+zdroj;typ (OSM power);napeti;delka_km
+ZABAGED;nadzemni vedeni;VN (22/35 kV);6.5
+ZABAGED;nadzemni vedeni;VVN (110+ kV);12467.1
+ZABAGED;nadzemni vedeni;napeti neuvedeno;55264.3
+OSM;cable;NN (<1 kV);11.9
+OSM;cable;VN (1-52 kV);32.1
+OSM;cable;VVN (110+ kV);0.2
+OSM;cable;napeti neuvedeno;5.4
+OSM;cable (podzemni);NN (<1 kV);4.5
+OSM;cable (podzemni);VN (1-52 kV);212.5
+OSM;cable (podzemni);VVN (110+ kV);63.8
+OSM;cable (podzemni);napeti neuvedeno;5.2
+OSM;line;NN (<1 kV);0.4
+OSM;line;VN (1-52 kV);2795.9
+OSM;line;VVN (110+ kV);13204.6
+OSM;line;napeti neuvedeno;122.0
+OSM;minor_line;NN (<1 kV);304.2
+OSM;minor_line;VN (1-52 kV);46775.3
+OSM;minor_line;VVN (110+ kV);0.4
+OSM;minor_line;napeti neuvedeno;1577.6
+OSM;minor_line (podzemni);VN (1-52 kV);1.6
+OSM;minor_line (podzemni);napeti neuvedeno;0.7

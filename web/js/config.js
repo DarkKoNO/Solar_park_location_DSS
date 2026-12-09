@@ -1,7 +1,9 @@
-// Nastavení aplikace. serviceUrl = FeatureServer z outputs/publish/sluzba.json: parcely, sousednost a kontextové
-// vrstvy se čtou ze služby (veřejná, anonymní přístup). null nebo ?data=local v URL = lokální kopie web/data/.
+// Nastavení aplikace. Zdroj dat parcel, sousednosti a kontextových vrstev: lokální kopie web/data/ (výchozí,
+// data jsou v repozitáři, ~13 MB) nebo hostovaná služba serviceUrl (FeatureServer z outputs/publish/sluzba.json,
+// veřejná, anonymní přístup). Volba v Nastavení → Data (localStorage), jednorázově ?data=local|service v URL.
 // model.json (předvolby, číselníky) je vždy lokální.
 export const CONFIG = {
+  defaultData: "local",
   serviceUrl: "https://gis.czu.cz/serverhs/rest/services/Hosted/IHSI2027_FVE_parcely/FeatureServer",
   localData: "data/",
   // podklady ČÚZK v S-JTSK (EPSG:5514), veřejné
