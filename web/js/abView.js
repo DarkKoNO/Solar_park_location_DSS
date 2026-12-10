@@ -59,6 +59,7 @@ function summaryHtml(o) {
       <tr><td><span class="sw ol"></span></td><td>${esc(T("ab.topIn"))}</td><td class="num">${D.added.length}</td></tr>
       <tr><td><span class="sw ol dash"></span></td><td>${esc(T("ab.topOut"))}</td><td class="num">${D.dropped.length}</td></tr>
     </table>
+    ${o.mapLegend ? `<h3>${T("mapLeg.head")}</h3><table class="ab-leg">${o.mapLegend.map((it) => `<tr><td><span class="sw${it.text ? " txt" : ""}" style="${it.css}">${it.text || ""}</span></td><td>${esc(it.label)}</td><td class="num"></td></tr>`).join("")}</table>` : ""}
     <div class="ab-btns"><button type="button" class="lnk" data-act="csv">${T("ab.csv")}</button> · <button type="button" class="lnk" data-act="json">${T("ab.json")}</button></div></div>`;
 }
 

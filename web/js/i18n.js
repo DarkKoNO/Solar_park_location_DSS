@@ -246,6 +246,7 @@ const S = {
     added: "entered the top list", dropped: "left the top list",
     intentCheckHead: "Does the result still match the intention?",
     layersHead: "Map layers",
+    mapLeg: { head: "Map layers", uzemi: "study area boundary", sel: "selected parcel", fav: "favourite parcel (letter)", favLetter: "letter of a favourite parcel" },
     lyr: { vn: "MV power lines", lines: "all power lines (ZABAGED)", osm: "power lines (OSM)", roads: "roads", chko: "Protected Landscape Area (PLA)", zones: "PLA zones", evl: "Natura 2000 SCI", mzchu: "small protected areas", ku: "cadastral areas", regions: "H9 Locate Regions (areas across parcels)", ortho: "orthophoto" },
     legend: { S1: "score 0.20–0.36", S2: "0.36–0.52", S3: "0.52–0.68", S4: "0.68–0.84", S5: "0.84–1.00", C2: "excluded: high-quality soil", C3: "excluded: protected area", C4: "excluded: terrain", C5: "excluded: too small", X: "not suitable" },
     reason: {
@@ -523,6 +524,7 @@ const S = {
     added: "přibyla mezi nejlepší", dropped: "vypadla z nejlepších",
     intentCheckHead: "Odpovídá výsledek ještě záměru?",
     layersHead: "Vrstvy mapy",
+    mapLeg: { head: "Vrstvy v mapě", uzemi: "hranice zájmového území", sel: "vybraná parcela", fav: "oblíbená parcela (písmeno)", favLetter: "písmeno oblíbené parcely" },
     lyr: { vn: "vedení VN", lines: "všechna vedení (ZABAGED)", osm: "vedení (OSM)", roads: "silnice", chko: "CHKO", zones: "zóny CHKO", evl: "Natura 2000 EVL", mzchu: "MZCHÚ", ku: "katastrální území", regions: "H9 Locate Regions (oblasti přes parcely)", ortho: "ortofoto" },
     legend: { S1: "skóre 0,20–0,36", S2: "0,36–0,52", S3: "0,52–0,68", S4: "0,68–0,84", S5: "0,84–1,00", C2: "vyloučeno: kvalitní půda", C3: "vyloučeno: chráněné území", C4: "vyloučeno: terén", C5: "vyloučeno: malá plocha", X: "nevhodná" },
     reason: {

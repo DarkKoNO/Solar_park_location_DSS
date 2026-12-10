@@ -177,6 +177,49 @@ let view, parcelsLayer, overlay, selLayer, ctxMap = {}, orthoLayer, ztmLayer, gr
 
 function lineSym(color, width, style = "solid") { return { type: "simple-line", color, width, style }; }
 
+// Kontextové vrstvy: jeden zdroj symbolů pro mapu i legendu (line = barva čáry, w = šířka v pt, st = styl, fill = výplň).
+// Elektrická vedení červeně (různé typy čar), aby se neslévala s černou hranicí zájmového území.
+const CTX_SYM = {
+  uzemi: { line: [0, 0, 0], w: 1.6, fill: [0, 0, 0, 0] },
+  vn: { line: [215, 25, 28], w: 2 },
+  lines: { line: [215, 25, 28, 0.8], w: 1, st: "dash" },
+  osm: { line: [165, 0, 38], w: 1.4, st: "dot" },
+  roads: { line: [150, 90, 40], w: 1.2 },
+  chko: { line: [27, 120, 55], w: 1.6, st: "dash", fill: [0, 0, 0, 0] },
+  zones: { line: [27, 120, 55], w: 0.6, st: "short-dot", fill: [27, 120, 55, 0.2] },
+  evl: { line: [0, 110, 80], w: 1.2, st: "long-dash-dot", fill: [0, 0, 0, 0] },
+  mzchu: { line: [27, 120, 55], w: 1, fill: [27, 120, 55, 0.15] },
+  ku: { line: [60, 60, 60], w: 0.8, st: "short-dash", fill: [0, 0, 0, 0] },
+  regions: { line: [180, 60, 0], w: 1.6, st: "dash", fill: [230, 90, 0, 0.18] },
+};
+const ctxSym = (k) => { const s = CTX_SYM[k]; return s.fill ? { type: "simple-fill", color: s.fill, outline: lineSym(s.line, s.w, s.st) } : lineSym(s.line, s.w, s.st); };
+const ctxRen = (k) => ({ type: "simple", symbol: ctxSym(k) });
+const rgba = (c) => `rgba(${c[0]},${c[1]},${c[2]},${c[3] ?? 1})`;
+/** CSS vzorku v legendě: čára (vodorovná) nebo plocha s obrysem. */
+function ctxSwatchCss(s) {
+  const px = Math.max(1, Math.round(s.w * 1.33));
+  const bs = !s.st ? "solid" : /dot/.test(s.st) && !/dash/.test(s.st) ? "dotted" : "dashed";
+  return s.fill ? `background:${rgba(s.fill)};border:${Math.min(px, 2)}px ${bs} ${rgba(s.line)}`
+    : `height:0;border:none;border-top:${px}px ${bs} ${rgba(s.line)}`;
+}
+/** Položky legendy pro vrstvy nad parcelami (ne podkladové mapy): hranice území, zapnuté kontextové vrstvy, výběr, oblíbené. */
+function mapLegendItems() {
+  const items = [{ key: "uzemi", css: ctxSwatchCss(CTX_SYM.uzemi), label: T("mapLeg.uzemi"), sym: CTX_SYM.uzemi }];
+  for (const k of ["vn", "lines", "osm", "roads", "chko", "zones", "evl", "mzchu", "ku", "regions"]) {
+    if (ctxMap[k]?.visible) items.push({ key: k, css: ctxSwatchCss(CTX_SYM[k]), label: T(`lyr.${k}`), sym: CTX_SYM[k] });
+  }
+  items.push({ key: "sel", css: "background:rgba(255,230,0,.25);border:3px solid rgb(255,200,0)", label: T("mapLeg.sel"),
+    sym: { line: [255, 200, 0], w: 2.2, fill: [255, 230, 0, 0.25] } });
+  if (S.fav.length) {
+    items.push(P8() ? { key: "fav", css: "background:rgba(150,20,20,.12);border:2px solid rgb(150,20,20)", label: T("mapLeg.fav"), sym: { line: [150, 20, 20], w: 1.6, fill: [150, 20, 20, 0.12] } }
+      : { key: "fav", css: "border:none;background:none", text: "A", label: T("mapLeg.favLetter") });
+  }
+  return items;
+}
+function mapLegendHtml() {
+  return mapLegendItems().map((it) => `<i style="${it.css}"${it.text ? ` class="txt"` : ""}>${it.text || ""}</i><span>${esc(it.label)}</span>`).join("");
+}
+
 function ctxLayer(key, src, renderer, extra = {}) {
   let lyr;
   if (src.url) lyr = new FeatureLayer({ url: src.url, renderer, outFields: ["*"], ...extra });
@@ -201,24 +244,24 @@ async function buildMap(data) {
 
   const C = data.ctxLayers;
   const vnZdroje = data.model.f1VnZdroje.map((z) => `'${z}'`).join(",");
-  ctxMap.chko = ctxLayer("chko", C.chko, { type: "simple", symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: lineSym([27, 120, 55], 1.6, "dash") } });
-  ctxMap.zones = ctxLayer("chko_zony", C.chko_zony, { type: "unique-value", field: "ZONA", defaultSymbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: lineSym([27, 120, 55], 0.8, "short-dot") },
+  ctxMap.chko = ctxLayer("chko", C.chko, ctxRen("chko"));
+  ctxMap.zones = ctxLayer("chko_zony", C.chko_zony, { type: "unique-value", field: "ZONA", defaultSymbol: ctxSym("zones"),
     uniqueValueInfos: ["I", "II", "III", "IV"].map((z, i) => ({ value: z, label: `zone ${z}`, symbol: { type: "simple-fill", color: [27, 120, 55, 0.25 - i * 0.05], outline: lineSym([27, 120, 55], 0.6, "short-dot") } })) },
     { labelingInfo: [{ labelExpressionInfo: { expression: "$feature.ZONA" }, symbol: { type: "text", color: [27, 120, 55], haloColor: "white", haloSize: 1, font: { size: 9 } } }] });
-  ctxMap.evl = ctxLayer("evl", C.evl, { type: "simple", symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: lineSym([0, 110, 80], 1.2, "long-dash-dot") } });
-  ctxMap.mzchu = ctxLayer("mzchu", C.mzchu, { type: "simple", symbol: { type: "simple-fill", color: [27, 120, 55, 0.15], outline: lineSym([27, 120, 55], 1) } });
-  ctxMap.roads = ctxLayer("silnice", C.silnice, { type: "simple", symbol: lineSym([150, 90, 40], 1.2) });
-  ctxMap.lines = ctxLayer("vedeni", C.vedeni, { type: "simple", symbol: lineSym([90, 90, 90], 1, "dash") });
-  ctxMap.osm = ctxLayer("osm_vedeni", C.osm_vedeni, { type: "simple", symbol: lineSym([200, 60, 160], 1.2, "dot") });
-  ctxMap.vn = ctxLayer("vedeni", C.vedeni, { type: "simple", symbol: lineSym([20, 20, 20], 1.6) },
+  ctxMap.evl = ctxLayer("evl", C.evl, ctxRen("evl"));
+  ctxMap.mzchu = ctxLayer("mzchu", C.mzchu, ctxRen("mzchu"));
+  ctxMap.roads = ctxLayer("silnice", C.silnice, ctxRen("roads"));
+  ctxMap.lines = ctxLayer("vedeni", C.vedeni, ctxRen("lines"));
+  ctxMap.osm = ctxLayer("osm_vedeni", C.osm_vedeni, ctxRen("osm"));
+  ctxMap.vn = ctxLayer("vedeni", C.vedeni, ctxRen("vn"),
     { definitionExpression: `NAPETI_TRIDA = 'VN' AND NAPETI_ZDROJ IN (${vnZdroje})` });
-  ctxMap.ku = ctxLayer("ku", C.ku, { type: "simple", symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: lineSym([60, 60, 60], 0.8, "short-dash") } },
+  ctxMap.ku = ctxLayer("ku", C.ku, ctxRen("ku"),
     { labelingInfo: [{ labelExpressionInfo: { expression: "$feature.KU_NAZEV" }, symbol: { type: "text", color: [50, 50, 50], haloColor: "white", haloSize: 1.2, font: { size: 10, style: "italic" } } }] });
   if (C.h9_regiony) {   // H9: oblasti Locate Regions (Suitability Modeler) – nerespektují hranice parcel
-    ctxMap.regions = ctxLayer("h9_regiony", C.h9_regiony, { type: "simple", symbol: { type: "simple-fill", color: [230, 90, 0, 0.18], outline: lineSym([180, 60, 0], 1.6, "dash") } },
+    ctxMap.regions = ctxLayer("h9_regiony", C.h9_regiony, ctxRen("regions"),
       { labelingInfo: [{ labelExpressionInfo: { expression: "'R' + $feature.gridcode" }, symbol: { type: "text", color: [150, 50, 0], haloColor: "white", haloSize: 1.2, font: { size: 10, weight: "bold" } } }] });
   }
-  const uz = ctxLayer("uzemi", C.uzemi, { type: "simple", symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: lineSym([0, 0, 0], 1.6) } });
+  const uz = ctxLayer("uzemi", C.uzemi, ctxRen("uzemi"));
 
   // parcely: klientská vrstva, atributy CAT se mění přes applyEdits
   const graphics = data.features.map((f, i) => {
@@ -260,6 +303,7 @@ function applyLayerVisibility() {
   orthoLayer.visible = !!S.layersOn.ortho || bm === "ortho";
   ztmLayer.visible = bm === "ztm" || bm === "ztmGray";
   ztmLayer.effect = bm === "ztm" ? "opacity(80%)" : "grayscale(100%) opacity(55%)";
+  renderLegend();   // legenda vrstev ukazuje jen zapnuté vrstvy
 }
 
 async function updateParcels() {
@@ -559,8 +603,9 @@ function renderLegend() {
   };
   const lg = (k) => T(lay() ? `lay.legend.${k}` : `legend.${k}`);
   $("#legendBox").innerHTML = `${C("b.info") ? `<div class="lg-head">${DT.infoBtn("layers:parcels")}</div>` : ""}<div class="legend">${keys.map((k) => `<i style="${sw(k)}"></i><span>${esc(lg(k))}</span>`).join("")}
-    <i style="border:2px solid #000;background:none"></i><span>${T("topHead", S.params.topN)}</span>
-    ${C("b.compare") ? `<i style="border:3px solid #e65a00;background:none"></i><span>${T("added")}</span><i style="border:2px dashed #555;background:none"></i><span>${T("dropped")}</span>` : ""}</div>`;
+    <i style="border:2px solid #000;background:none"></i><span>${T("topHead", P8() ? S.p8?.mapTopN ?? S.params.topN : S.params.topN)}</span>
+    ${C("b.compare") && !P8() ? `<i style="border:3px solid #e65a00;background:none"></i><span>${T("added")}</span><i style="border:2px dashed #555;background:none"></i><span>${T("dropped")}</span>` : ""}</div>
+    <h4 class="lg-sub">${T("mapLeg.head")}</h4><div class="legend">${mapLegendHtml()}</div>`;
 }
 
 function renderLayers() {
@@ -571,6 +616,7 @@ function renderLayers() {
     S.layersOn[i.dataset.l] = i.checked;
     logEv("layer", { layer: i.dataset.l, on: i.checked });
     applyLayerVisibility();
+    if (AB()) renderBottom();
   }));
 }
 
@@ -1030,7 +1076,7 @@ function renderBottomAB() {
   renderAbBar();
   const o = {
     el: $("#bottom"), D: a.D, sum: a.sum, A: { params: a.A.params, res: a.resA }, B: { params: a.B.params, res: a.resB },
-    selected: S.selected, cell: a.cell, pop: a.pop, bw: C("fmt.palette") === "gray", nameOf, favRow, favBadge,
+    selected: S.selected, cell: a.cell, pop: a.pop, bw: C("fmt.palette") === "gray", nameOf, favRow, favBadge, mapLegend: mapLegendItems(),
     factorLabel: (f) => `${f} ${T(`factor.${f}`)}`, reasonText: (x) => T(`reason.${x.rule}`, x),
     on: {
       cell: (c) => { a.cell = c; updateSelection(); renderBottom(); logEv("abCell", { cell: c }); },
@@ -1202,6 +1248,7 @@ async function abPng() {
     : [...Object.entries(SCORE_COL).map(([k, c]) => ({ s: { color: c }, label: T(`legend.${k}`) })),
        ...Object.entries(EXCL).map(([k, s]) => ({ s, label: T(`legend.${k}`) }))];
   items.push({ ol: "solid", label: diffMode ? T("ab.topBoth") : T("ab.topAny") }, { ol: "thick", label: T("ab.topIn") }, { ol: "dash", label: T("ab.topOut") });
+  for (const it of mapLegendItems()) if (it.sym && it.key !== "sel") items.push({ ln: it.sym, label: it.label });
   const W = imgs.reduce((s, i) => s + i.width, 0) + (imgs.length - 1) * 8, Hm = Math.max(...imgs.map((i) => i.height));
   const cols = Math.max(1, Math.floor(W / 300)), rowH = 22, legH = Math.ceil(items.length / cols) * rowH + 70;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = Hm + legH;
@@ -1220,7 +1267,13 @@ async function abPng() {
   g.fillText(`${T("ab.changed", a.D.changedState)} ${T("ab.topLine", a.D.dropped.length, a.D.added.length, a.A.params.topN)}  Jaccard ${fmt(a.sum.jaccard, 3)} · τ-b ${fmt(a.sum.tau, 3)}`, 10, Hm + 42);
   items.forEach((it, k) => {
     const cx = 10 + (k % cols) * Math.floor(W / cols), cy = Hm + 56 + Math.floor(k / cols) * rowH;
-    if (it.ol) { g.strokeStyle = "#000"; g.lineWidth = it.ol === "thick" ? 3 : 2; g.setLineDash(it.ol === "dash" ? [5, 3] : []); g.strokeRect(cx + 2, cy + 2, 24, 12); g.setLineDash([]); }
+    if (it.ln) {
+      const s = it.ln, dash = !s.st ? [] : /dot/.test(s.st) && !/dash/.test(s.st) ? [2, 3] : [6, 3];
+      if (s.fill) { g.fillStyle = rgba(s.fill); g.fillRect(cx, cy, 28, 16); }
+      g.strokeStyle = rgba(s.line); g.lineWidth = Math.max(1, s.w * 1.33); g.setLineDash(dash);
+      if (s.fill) g.strokeRect(cx + 1, cy + 1, 26, 14); else { g.beginPath(); g.moveTo(cx, cy + 8); g.lineTo(cx + 28, cy + 8); g.stroke(); }
+      g.setLineDash([]);
+    } else if (it.ol) { g.strokeStyle = "#000"; g.lineWidth = it.ol === "thick" ? 3 : 2; g.setLineDash(it.ol === "dash" ? [5, 3] : []); g.strokeRect(cx + 2, cy + 2, 24, 12); g.setLineDash([]); }
     else { g.fillStyle = fillStyle(g, it.s); g.fillRect(cx, cy, 28, 16); g.strokeStyle = "#777"; g.lineWidth = 1; g.strokeRect(cx, cy, 28, 16); }
     g.fillStyle = "#000"; g.font = "12px sans-serif"; g.fillText(it.label, cx + 36, cy + 13);
   });
@@ -1339,6 +1392,7 @@ function renderAll8(mapToo = true) {
   const common = { favs: S.fav, cols, nameOf, factorLabel: (f) => `${f} ${T(`factor.${f}`)}`, sel: S.selected, on: on8() };
   $("#left").innerHTML = PV.left({ ...common, cand, colIds: ids, ref: p.ref, mapCol: p.mapCol, cmp: p.cmp, msg: p.msg, showCols: p.showCols });
   PV.wire($("#left"), common);
+  if (C("b.legend")) { $("#left").insertAdjacentHTML("beforeend", `<div class="sec" id="legendBox" data-aoi="legendBox"></div>`); renderLegend(); }
   $("#rightShell").collapsed = false;
   $("#right").innerHTML = PV.across({ ...common, pid: S.selected, ref: p.ref, fav: S.selected ? favOf(S.selected) : null, favRow: (pid) => favRow(pid, false),
     area: S.selected ? attrsById.get(S.selected).VYMERA_HA : 0 });

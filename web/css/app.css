@@ -90,6 +90,8 @@ ul.checks li.info::before { content: "ℹ"; color: #555; }
 
 .legend { display: grid; grid-template-columns: 18px 1fr; gap: .2rem .5rem; align-items: center; font-size: .75rem; }
 .legend i { width: 16px; height: 12px; display: inline-block; border: 1px solid #888; }
+.legend i.txt, .sw.txt { border: none; background: none; height: auto; font-style: normal; font-weight: 700; color: rgb(150, 20, 20); text-align: center; line-height: 1; }
+.lg-sub { font-size: .75rem; margin: .6rem 0 .25rem; color: #444; }
 .layers label { display: block; margin: .1rem 0; cursor: pointer; }
 .attr { font-size: .68rem; color: #888; padding: .5rem 1rem; }
 
