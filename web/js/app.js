@@ -17,6 +17,7 @@ import { openSettings } from "./settingsPage.js";
 import * as CT from "./content.js";
 import * as DT from "./details.js";
 import * as LAY from "./lay.js";
+import * as INT from "./intent.js";
 import * as SV from "./statsView.js";
 import * as WS from "./workspace.js";
 import * as ST from "./stats.js";
@@ -820,28 +821,28 @@ function renderChangesLay() {
     ${ch.added.length ? `<div class="muted">${T("lay.chg.added")}</div><div class="chips">${chips(ch.added, "add")}</div>` : ""}
     ${ch.dropped.length ? `<div class="muted">${T("lay.chg.dropped")}</div><div class="chips">${ch.dropped.map((d) => `<span class="drop" data-pid="${d.pid}">${esc(d.name)}</span> <span class="muted">${esc(d.why)}</span>`).join("<br>")}</div>` : ""}</div>`;
 }
+/** Top-list a ostatní vhodné parcely (atributy) pro kontrolu záměru. */
+function intentSets() {
+  const all = S.res.ranking.map((pid) => attrsById.get(pid));
+  return [all.slice(0, S.params.topN), all.slice(S.params.topN)];
+}
 function renderIntentChecksLay() {
-  const top = S.res.ranking.slice(0, S.params.topN).map((pid) => attrsById.get(pid));
-  return `<div class="sec" data-aoi="intentCheck"><h3>${T("lay.checkHead")}</h3><ul class="checks">${LAY.intentChecks(S.params, top).map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("")}</ul></div>`;
+  const [top, rest] = intentSets();
+  return `<div class="sec" data-aoi="intentCheck"><h3>${T("lay.checkHead")}</h3><div class="muted">${esc(T("lay.chk.legend"))}</div><ul class="checks">${LAY.intentChecks(S.params, top, rest).map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("")}</ul></div>`;
 }
 
-/** Kontrola záměru: věty záměru jako testy nad nejlepšími parcelami – nezávisle na zvolené konfiguraci. */
+/** Kontrola záměru: každý požadavek záměru jako test nad top-listem i všemi vhodnými parcelami – nezávisle na
+ *  zvolené konfiguraci (intent.js). Stav: splněno / porušeno / neověřitelné (náhradní ukazatel, neshoda zdrojů). */
 function renderIntentChecks() {
-  const top = S.res.ranking.slice(0, S.params.topN).map((pid) => attrsById.get(pid));
-  const items = [];
-  const mvGrid = ["ZABAGED_OSM", "OSM"].includes(S.params.grid);
-  items.push(mvGrid ? ["ok", T("checks.grid.ok")] : ["bad", T("checks.grid.bad", T(`gridOpts.${S.params.grid}`))]);
-  const dmax = Math.max(...top.map((a) => a.F1_VN_HRANA ?? 0));
-  items.push(["info", T("checks.gridDist", fmt(dmax, 0))]);
-  const nProt = top.filter((a) => (a.C3_PCT_VSE ?? 0) > 0).length;
-  items.push(nProt ? ["bad", T("checks.prot.bad", nProt)] : ["ok", T("checks.prot.ok")]);
-  const nSoil = top.filter((a) => (a.PODIL_TR_I_II ?? 0) >= 0.5).length;
-  items.push(nSoil ? ["bad", T("checks.soil.bad", nSoil)] : ["ok", T("checks.soil.ok")]);
-  const nTer = top.filter((a) => (a.PODIL_C4_VYL ?? 0) >= 0.5 || (a.PODIL_C4_VYL_DEM ?? 0) >= 0.5).length;
-  items.push(nTer ? ["bad", T("checks.terrain.bad", nTer)] : ["ok", T("checks.terrain.ok")]);
-  const nSmall = top.filter((a) => (a.VYMERA_M2 ?? 0) < 1e4).length;
-  items.push(nSmall ? ["bad", T("checks.size.bad", nSmall)] : ["ok", T("checks.size.ok")]);
-  return `<div class="sec" data-aoi="intentCheck"><h3>${T("intentCheckHead")}</h3><ul class="checks">${items.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("")}</ul></div>`;
+  const [top, rest] = intentSets();
+  const N = S.params.topN;
+  const items = INT.intentTests(S.params, top, rest).map((r) => {
+    if (r.req === "grid") return [r.state, T("checks.grid", fmt(r.dist, 0), r.proxy ? T(`gridOpts.${r.proxy}`) : null)];
+    const st = r.state === "ok" ? T("checks.ok")
+      : r.state === "bad" ? T("checks.bad", T("checks.cnt", r.top, r.rest, N)) : T("checks.unk", T("checks.cnt", r.unkTop, r.unkRest, N));
+    return [r.state, `${T(`checks.label.${r.req}`)}: ${st}`];
+  });
+  return `<div class="sec" data-aoi="intentCheck"><h3>${T("intentCheckHead")}</h3><div class="muted">${esc(T("checks.legend"))}</div><ul class="checks">${items.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("")}</ul></div>`;
 }
 
 function factorLabel(f) {

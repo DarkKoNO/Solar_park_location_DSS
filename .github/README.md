@@ -86,10 +86,11 @@ Data: ČÚZK (cadastre, ZABAGED®, DMR 5G, basemaps), SPÚ (BPEJ), AOPK ČR, 202
 
 ## Structure
 
-- `web/index.html`, `web/js/` – app (`model.js` = decision model, `data.js` = data loading, `app.js` = UI)
+- `web/index.html`, `web/js/` – app (`model.js` = decision model, `intent.js` = intention check, `data.js` = data loading, `app.js` = UI)
 - `web/tables.html`, `web/js/tablesPage.js`, `web/js/tablesCatalog.js` – Tables page and the descriptions of the tables
 - `web/content/{en,cs}/` – explanatory texts
-- `web/test/` – Node tests; `node web/test/service.mjs` checks the feature service against `web/data/`
+- `web/test/` – Node tests; `node web/test/service.mjs` checks the feature service against `web/data/`,
+  `node web/test/intent.mjs` checks the intention check for all 13 configurations
   (the other tests compare with outputs of the Python/arcpy pipeline, which is not part of this repository)
 
 Authors: Jakub Konopásek, Josef Pavlíček (Czech University of Life Sciences Prague).

@@ -3,6 +3,7 @@
 // Čisté funkce nad výsledkem modelu; texty v i18n.js (klíče „lay.*“).
 import { T, pct, fmt } from "./i18n.js";
 import { FACTORS } from "./model.js";
+import { intentTests } from "./intent.js";
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const classesText = (cls) => T("lay.classes", cls);
@@ -121,19 +122,13 @@ export function changes(cmp, p, B, res, base, nameOf) {
 }
 
 /** Kontrola záměru větami (stejné testy jako odborná verze). */
-export function intentChecks(params, top) {
-  const items = [];
-  const mv = ["ZABAGED_OSM", "OSM"].includes(params.grid);
-  items.push(mv ? ["ok", T("lay.chk.grid.ok")] : ["bad", T("lay.chk.grid.bad", T(`lay.opts.grid.${params.grid}`))]);
-  const nProt = top.filter((a) => (a.C3_PCT_VSE ?? 0) > 0).length;
-  items.push(nProt ? ["bad", T("lay.chk.prot.bad", nProt)] : ["ok", T("lay.chk.prot.ok")]);
-  const nSoil = top.filter((a) => (a.PODIL_TR_I_II ?? 0) >= 0.5).length;
-  items.push(nSoil ? ["bad", T("lay.chk.soil.bad", nSoil)] : ["ok", T("lay.chk.soil.ok")]);
-  const nTer = top.filter((a) => (a.PODIL_C4_VYL ?? 0) >= 0.5 || (a.PODIL_C4_VYL_DEM ?? 0) >= 0.5).length;
-  items.push(nTer ? ["bad", T("lay.chk.terrain.bad", nTer)] : ["ok", T("lay.chk.terrain.ok")]);
-  const nSmall = top.filter((a) => (a.VYMERA_M2 ?? 0) < 1e4).length;
-  items.push(nSmall ? ["bad", T("lay.chk.size.bad", nSmall)] : ["ok", T("lay.chk.size.ok")]);
-  return items;
+export function intentChecks(params, top, rest) {
+  return intentTests(params, top, rest).map((r) => {
+    if (r.req === "grid") return [r.state, T("lay.chk.grid", fmt(r.dist, 0), r.proxy ? T(`lay.opts.grid.${r.proxy}`) : null)];
+    if (r.state === "ok") return ["ok", T(`lay.chk.${r.req}.ok`)];
+    if (r.state === "bad") return ["bad", T(`lay.chk.${r.req}.bad`, T("lay.chk.cnt", r.top, r.rest))];
+    return ["unk", T(`lay.chk.${r.req}.unk`, T("lay.chk.cnt", r.unkTop, r.unkRest))];
+  });
 }
 
 export { fmt };

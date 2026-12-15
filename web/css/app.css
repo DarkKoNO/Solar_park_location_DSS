@@ -87,6 +87,8 @@ ul.checks li.ok::before { content: "✔"; color: #1a7f37; }
 ul.checks li.bad::before { content: "⚠"; color: #b54708; }
 ul.checks li.bad { color: #7a2e0e; }
 ul.checks li.info::before { content: "ℹ"; color: #555; }
+ul.checks li.unk::before { content: "?"; color: #555; }
+ul.checks li.unk { color: #444; }
 
 .legend { display: grid; grid-template-columns: 18px 1fr; gap: .2rem .5rem; align-items: center; font-size: .75rem; }
 .legend i { width: 16px; height: 12px; display: inline-block; border: 1px solid #888; }
